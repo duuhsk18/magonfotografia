@@ -33,40 +33,66 @@ export const rodeioHero: RodeioImage = {
 /** Palco, artistas e show — noite de 07.08. */
 export const rodeioShowImages: RodeioImage[] = [
   { src: '/images/rodeio/rodeio-palco-01.webp', alt: 'Palco principal iluminado — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-01.webp', alt: 'Show no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-02.webp', alt: 'Cantor no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-03.webp', alt: 'Apresentação no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-04.webp', alt: 'Cantor durante o show — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-05.webp', alt: 'Músico no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-06.webp', alt: 'Banda no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-07.webp', alt: 'Show no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-08.webp', alt: 'Cantor no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-09.webp', alt: 'Sanfoneiro no palco — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-10.webp', alt: 'Cantor durante o show — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-show-11.webp', alt: 'Performance de palco — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-01.webp', alt: 'Cantor com chapéu segurando o microfone sob a luz azul do palco — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-02.webp', alt: 'Sanfoneiro em close durante o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-03.webp', alt: 'Cantora no palco durante a apresentação — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-04.webp', alt: 'Músico ao teclado com chapéu no palco — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-05.webp', alt: 'Cantor ao microfone sob luz vermelha — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-06.webp', alt: 'Cantor com chapéu durante o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-07.webp', alt: 'Cantor ao microfone no palco — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-08.webp', alt: 'Performance no palco durante o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-09.webp', alt: 'Cantor de boné ao microfone — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-10.webp', alt: 'Cantor durante o show sob luz azul — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-show-11.webp', alt: 'Banda completa no palco — Rodeio Fest 2026, 07.08' },
 ]
 
 /** Montaria, cerimônia e arena — noite de 07.08. */
 export const rodeioMontariaImages: RodeioImage[] = [
-  { src: '/images/rodeio/rodeio-montaria-01.webp', alt: 'Montaria na arena — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-montaria-02.webp', alt: 'Cerimônia na arena — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-montaria-03.webp', alt: 'Competidores na arena — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-montaria-01.webp', alt: 'Peão montado a cavalo na arena — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-montaria-02.webp', alt: 'Montaria em cavalo bravo na arena — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-montaria-03.webp', alt: 'Salto do cavalo durante a montaria — Rodeio Fest 2026, 07.08' },
 ]
 
 /** Público e plateia — noite de 07.08. */
 export const rodeioPublicoImages: RodeioImage[] = [
-  { src: '/images/rodeio/rodeio-publico-01.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-02.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-03.webp', alt: 'Plateia no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-04.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-05.webp', alt: 'Plateia no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-06.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-07.webp', alt: 'Casal na plateia — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-08.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-09.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-10.webp', alt: 'Plateia acompanhando o show — Rodeio Fest 2026, 07.08' },
-  { src: '/images/rodeio/rodeio-publico-11.webp', alt: 'Público no Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-01.webp', alt: 'Mulher de chapéu de cowboy na plateia — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-02.webp', alt: 'Casal sorrindo durante o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-03.webp', alt: 'Retrato de mulher na plateia — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-04.webp', alt: 'Mulher de chapéu olhando para o palco — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-05.webp', alt: 'Mulher de chapéu de cowboy na noite do rodeio — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-06.webp', alt: 'Retrato no público durante o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-07.webp', alt: 'Casal na plateia acompanhando a noite — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-08.webp', alt: 'Casal jovem no público — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-09.webp', alt: 'Público acompanhando o show — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-10.webp', alt: 'Homem na plateia durante a apresentação — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-11.webp', alt: 'Público de chapéu na noite de abertura — Rodeio Fest 2026, 07.08' },
+  { src: '/images/rodeio/rodeio-publico-12.webp', alt: 'Retrato de homem de chapéu no público — Rodeio Fest 2026, 07.08' },
 ]
+
+/** Fotos exclusivas (pagas) — preview borrado no site, originais no Google Drive. */
+export const rodeioExclusiveImages: RodeioImage[] = [
+  { src: '/images/rodeio/rodeio-show-03.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+  { src: '/images/rodeio/rodeio-montaria-02.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+  { src: '/images/rodeio/rodeio-publico-04.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+  { src: '/images/rodeio/rodeio-show-06.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+  { src: '/images/rodeio/rodeio-publico-07.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+  { src: '/images/rodeio/rodeio-montaria-03.webp', alt: 'Foto exclusiva — Rodeio Fest 2026' },
+]
+
+export const RODEIO_PIX = {
+  chave: 'contato@magonfotografia.com.br',
+  tipo: 'E-mail',
+  nome: 'Eduardo H Magon',
+  valor: 'R$ 200,00',
+  descricao: 'Todas as fotos do dia 07 + vídeos bônus',
+}
+
+export const WHATSAPP_EXCLUSIVAS =
+  'https://wa.me/5516999942889?text=Ol%C3%A1!%20Fiz%20o%20Pix%20para%20as%20fotos%20exclusivas%20do%20Rodeio%20Fest%20(07.08).%20Segue%20comprovante%3A'
+
+/** Pasta pública (Google Drive) com a seleção liberada para a imprensa da região — noite de 07.08. */
+export const DRIVE_IMPRENSA =
+  'https://drive.google.com/drive/folders/1XrSvTBgmQtaOUVI_EnmQTxqmA8b9hpUE?usp=sharing'
 
 /** Ainda em processamento — entra aqui em breve. */
 export const rodeioComingSoon = [
