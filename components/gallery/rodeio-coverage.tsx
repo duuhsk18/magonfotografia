@@ -14,6 +14,10 @@ import {
   WHATSAPP_PARTICIPANTE,
   WHATSAPP_IMPRENSA,
   DRIVE_IMPRENSA,
+  rodeioDia08,
+  rodeioDia08Feature,
+  rodeioDia08ArtistaImages,
+  rodeioDia08PublicoImages,
 } from '@/lib/rodeio-preview'
 
 /**
@@ -185,6 +189,48 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
             <GridImg img={rodeioPublicoImages[0]} className="col-span-2 row-span-2 aspect-square md:aspect-auto" />
             {rodeioPublicoImages.slice(1).map((img) => (
               <GridImg key={img.src} img={img} className="aspect-[2/3]" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ NOITE 02 · 08.08 ============================ */}
+      <section className="border-t border-border bg-charcoal-soft px-6 py-16 md:px-12 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="micro-label mb-3 inline-block text-amber-400">{rodeioDia08.nightLabel}</span>
+              <h2 className="font-display text-5xl leading-[0.9] text-warm-white md:text-7xl">Noite 02</h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+              {rodeioDia08.dateLabel} — a noite de <strong className="text-cream">{rodeioDia08.acts.join(' e ')}</strong>,
+              do palco à multidão.
+            </p>
+          </div>
+
+          {/* Feature landscape */}
+          <div data-protected className="relative mb-4 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-charcoal">
+            <Image
+              src={rodeioDia08Feature.src}
+              alt={rodeioDia08Feature.alt}
+              fill
+              draggable={false}
+              sizes="100vw"
+              className="pointer-events-none object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+
+          {/* Artistas — portrait grid */}
+          <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {rodeioDia08ArtistaImages.map((img) => (
+              <GridImg key={img.src} img={img} className="aspect-[2/3]" />
+            ))}
+          </div>
+
+          {/* Público — wide row */}
+          <div className="grid gap-3 md:grid-cols-3 md:gap-4">
+            {rodeioDia08PublicoImages.map((img) => (
+              <GridImg key={img.src} img={img} className="aspect-[16/10]" />
             ))}
           </div>
         </div>

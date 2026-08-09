@@ -104,3 +104,39 @@ export const WHATSAPP_PARTICIPANTE =
   'https://wa.me/5516999942889?text=Ol%C3%A1!%20Quero%20saber%20sobre%20as%20fotos%20do%20Rodeio%20Fest%20S%C3%A3o%20Carlos%202026%20(07.08)'
 export const WHATSAPP_IMPRENSA =
   'https://wa.me/5516999942889?text=Ol%C3%A1!%20Sou%20da%20imprensa%20e%20quero%20falar%20sobre%20a%20cobertura%20do%20Rodeio%20Fest%20(07.08)'
+
+/* ============================================================================
+ * NOITE 02 — 08.08 · Leonardo e Natanzinho (mesma página da cobertura)
+ * ==========================================================================*/
+
+export const rodeioDia08 = {
+  nightLabel: 'Night 02 · 08.08',
+  dateLabel: '08 de agosto de 2026',
+  dateShort: '08.08',
+  acts: ['Leonardo', 'Natanzinho'],
+}
+
+/** Foto de destaque (paisagem) — noite de 08.08. */
+export const rodeioDia08Feature: RodeioImage = {
+  src: '/images/rodeio-08/rodeio08-feature.webp',
+  alt: 'Natanzinho de frente para o público lotado — Rodeio Fest 2026, 08.08',
+}
+
+/** Artistas no palco — Leonardo e Natanzinho, noite de 08.08. */
+export const rodeioDia08ArtistaImages: RodeioImage[] = [
+  { src: '/images/rodeio-08/rodeio08-artista-01.webp', alt: 'Leonardo cantando no palco — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-02.webp', alt: 'Leonardo ao microfone durante o show — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-03.webp', alt: 'Natanzinho de chapéu com os braços erguidos no palco — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-04.webp', alt: 'Natanzinho de chapéu ao microfone — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-05.webp', alt: 'Natanzinho cantando de perfil — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-06.webp', alt: 'Leonardo no palco com as bailarinas — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-07.webp', alt: 'Natanzinho erguendo o chapéu para o público — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-artista-08.webp', alt: 'Leonardo no palco com projeção colorida — Rodeio Fest 2026, 08.08' },
+]
+
+/** Público e plateia — noite de 08.08. */
+export const rodeioDia08PublicoImages: RodeioImage[] = [
+  { src: '/images/rodeio-08/rodeio08-publico-01.webp', alt: 'Plateia lotada durante o show — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-publico-02.webp', alt: 'Público na arena acompanhando a noite — Rodeio Fest 2026, 08.08' },
+  { src: '/images/rodeio-08/rodeio08-publico-03.webp', alt: 'Chamas no palco e público em festa — Rodeio Fest 2026, 08.08' },
+]
