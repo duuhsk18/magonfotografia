@@ -32,6 +32,9 @@ export async function generateMetadata({
   };
 }
 
+// Slugs marked as "em breve" — not public yet
+const HIDDEN_ALBUM_SLUGS = new Set(['connectiohm-2026'])
+
 export default async function CoberturaPage({
   params,
 }: {
@@ -40,6 +43,34 @@ export default async function CoberturaPage({
   const { slug } = await params;
   const album = await getAlbum(slug);
   if (!album) notFound();
+
+  // Show "em breve" placeholder instead of the full gallery
+  if (HIDDEN_ALBUM_SLUGS.has(slug)) {
+    return (
+      <>
+        <SmoothScroll />
+        <SiteNav />
+        <main className="min-h-screen bg-charcoal text-cream">
+          <section className="flex min-h-[80svh] flex-col items-center justify-center px-6 text-center">
+            <p className="micro-label mb-6 text-cream/50">EM BREVE</p>
+            <h1 className="font-display text-[12vw] leading-[0.82] text-warm-white md:text-[7vw]">
+              {album.title}
+            </h1>
+            <p className="mt-8 max-w-lg font-serif text-xl italic text-cream/60 md:text-2xl">
+              A cobertura completa está sendo preparada. Volte em breve.
+            </p>
+            <Link
+              href="/coberturas"
+              className="focus-ring mt-12 inline-flex border border-border px-6 py-4 text-base font-medium text-cream transition hover:border-cream"
+            >
+              ← Ver outras coberturas
+            </Link>
+          </section>
+          <Footer />
+        </main>
+      </>
+    );
+  }
 
   const category = getPortfolioGroup(album.group)?.title;
 
