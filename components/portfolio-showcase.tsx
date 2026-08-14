@@ -130,10 +130,10 @@ export function PortfolioShowcase() {
             Uma amostra visual do trabalho: eventos, retratos, workshops, coberturas automotivas e técnica fotográfica.
           </p>
           <Link
-            href="/#galerias"
+            href="/portfolio"
             className="focus-ring mt-10 inline-flex items-center gap-3 border border-border px-6 py-4 text-base font-medium text-cream transition hover:border-cream"
           >
-            Ver todas as galerias <span className="transition-transform group-hover:translate-x-1">→</span>
+            Ver portfólio completo <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </motion.div>
 

@@ -106,6 +106,33 @@ export async function deleteFromR2(key: string) {
 }
 
 /**
+ * Read an object's text from the main bucket. Returns null if it does not exist.
+ * Used for the portfolio manifest (a small JSON index).
+ */
+export async function getR2Text(key: string): Promise<string | null> {
+  const client = getR2Client()
+  try {
+    const res = await client.send(
+      new GetObjectCommand({ Bucket: bucket, Key: key })
+    )
+    return (await res.Body?.transformToString()) ?? null
+  } catch (error: unknown) {
+    const err = error as { name?: string; $metadata?: { httpStatusCode?: number } }
+    if (err?.name === 'NoSuchKey' || err?.$metadata?.httpStatusCode === 404) {
+      return null
+    }
+    throw error
+  }
+}
+
+/**
+ * Write a JSON object to the main bucket (private — read back via SDK).
+ */
+export async function putR2Json(key: string, value: unknown): Promise<void> {
+  await uploadToR2(key, Buffer.from(JSON.stringify(value)), 'application/json', false)
+}
+
+/**
  * Generate storage key paths for photo versions.
  *
  * ARCHITECTURE:

@@ -20,6 +20,7 @@ export function Footer() {
             <FooterLink href={INSTAGRAM} label="@magonfotografia" />
             <FooterLink href={EMAIL} label="contato@magonfotografia.com" />
             <FooterLink href={WHATSAPP} label="WhatsApp · (16) 99994-2889" />
+            <FooterLink href="/portfolio" label="Portfólio" external={false} />
             <FooterLink href="/#trabalhos" label="Trabalhos" external={false} />
             <FooterLink href="/#galerias" label="Galerias" external={false} />
             <FooterLink href="/#contato" label="Contato" external={false} />
