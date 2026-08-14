@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { services, type Service } from "@/lib/projects";
 
@@ -142,6 +143,12 @@ export function Services() {
                       <p className="font-serif text-lg italic text-cream/70">
                         {service.description}
                       </p>
+                      <Link
+                        href={`/servicos/${service.slug}`}
+                        className="focus-ring mt-5 inline-flex micro-label border border-border px-5 py-3 text-cream"
+                      >
+                        Ver serviço →
+                      </Link>
                     </div>
                   </motion.div>
                 )}
@@ -182,14 +189,19 @@ function ServiceRow({
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="group flex items-baseline justify-between border-b border-border py-6"
     >
-      <div className="flex items-baseline gap-6">
+      <Link
+        href={`/servicos/${service.slug}`}
+        data-cursor
+        data-cursor-text="Ver serviço"
+        className="focus-ring flex items-baseline gap-6"
+      >
         <span className="micro-label text-muted-foreground">
           0{index + 1}
         </span>
         <h3 className="font-display text-[6vw] leading-none text-cream lg:text-[4.5vw]">
           {service.title}
         </h3>
-      </div>
+      </Link>
       <AnimatePresence>
         {active === index && (
           <motion.p

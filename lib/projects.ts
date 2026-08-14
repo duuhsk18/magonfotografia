@@ -104,6 +104,7 @@ export const projects: Project[] = [
 
 export interface Service {
   id: string;
+  slug: string;
   title: string;
   description: string;
   media: string;
@@ -112,36 +113,42 @@ export interface Service {
 export const services: Service[] = [
   {
     id: "s1",
+    slug: "fotografia",
     title: "Fotografia",
     description: "Imagens autorais com direção de luz e presença.",
     media: "/portfolio/full/retratos-stephanie-lima-ufscar/010-img-8196.webp",
   },
   {
     id: "s2",
+    slug: "filmes-e-videos",
     title: "Filmes e Vídeos",
     description: "Narrativas em movimento com linguagem de cinema.",
     media: "/portfolio/full/cobertura-eventos-rave/008-mg-9235.webp",
   },
   {
     id: "s3",
+    slug: "cobertura-de-eventos",
     title: "Cobertura de Eventos",
     description: "Registro cinematográfico de acontecimentos.",
     media: "/portfolio/full/cobertura-eventos-workshop-joseph-pura-arte-tatto/012-mg-4936.webp",
   },
   {
     id: "s4",
+    slug: "conteudo-para-marcas",
     title: "Conteúdo para Marcas",
     description: "Material visual estratégico e consistente.",
     media: "/portfolio/full/cobertura-eventos-automobilisticos-carros-exposicoes-expocar-expor-com-logo/012-mg-2070.webp",
   },
   {
     id: "s5",
+    slug: "retratos",
     title: "Retratos",
     description: "Essência e caráter capturados em quadro.",
     media: "/portfolio/full/retratos-giovana-profit-ufscar-sul/001-mg-3063x.webp",
   },
   {
     id: "s6",
+    slug: "direcao-visual",
     title: "Direção Visual",
     description: "Conceito, estética e narrativa do começo ao fim.",
     media: "/portfolio/full/cidade-em-foco/001-eduardo-06.webp",

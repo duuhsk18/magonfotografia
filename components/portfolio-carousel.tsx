@@ -9,6 +9,7 @@ export interface CarouselPhoto {
   alt: string;
   title?: string;
   note?: string;
+  href?: string;
 }
 
 interface PortfolioCarouselProps {
@@ -100,10 +101,10 @@ export function PortfolioCarousel({
         {photos.map((photo, i) => (
           <Link
             key={photo.src}
-            href={href}
+            href={photo.href ?? href}
             data-card
             data-cursor
-            data-cursor-text="Abrir galeria"
+            data-cursor-text={photo.href ? "Abrir cobertura" : "Abrir galeria"}
             className={`group relative ${cardSize} ${aspect} shrink-0 snap-start overflow-hidden bg-charcoal-soft focus-ring`}
           >
             <Image

@@ -81,6 +81,68 @@ export async function addPortfolioPhoto(input: {
   return entry
 }
 
+export interface Album {
+  slug: string
+  title: string
+  note?: string
+  group: string
+  cover: string
+  count: number
+  createdAt: number
+  photos: StoredPhoto[]
+}
+
+export function albumSlug(title: string): string {
+  return (
+    title
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9]+/gi, '-')
+      .replace(/^-+|-+$/g, '')
+      .toLowerCase() || 'album'
+  )
+}
+
+/**
+ * Group admin-uploaded photos into albums ("coberturas") by their title.
+ * Photos without a title are not coberturas. Newest album first. Never throws.
+ */
+export async function listAlbums(): Promise<Album[]> {
+  try {
+    const all = await readManifest()
+    const byTitle = new Map<string, StoredPhoto[]>()
+    for (const photo of all) {
+      if (!photo.title) continue
+      const bucket = byTitle.get(photo.title) ?? []
+      bucket.push(photo)
+      byTitle.set(photo.title, bucket)
+    }
+
+    const albums: Album[] = []
+    for (const [title, photos] of byTitle) {
+      const sorted = [...photos].sort((a, b) => b.createdAt - a.createdAt)
+      albums.push({
+        slug: albumSlug(title),
+        title,
+        note: sorted.find((p) => p.note)?.note,
+        group: sorted[0].group,
+        cover: sorted[0].src,
+        count: sorted.length,
+        createdAt: Math.max(...photos.map((p) => p.createdAt)),
+        photos: sorted,
+      })
+    }
+    return albums.sort((a, b) => b.createdAt - a.createdAt)
+  } catch {
+    return []
+  }
+}
+
+export async function getAlbum(slug: string): Promise<Album | null> {
+  const albums = await listAlbums()
+  return albums.find((album) => album.slug === slug) ?? null
+}
+
 /** Remove a photo from the portfolio (manifest + R2 object). */
 export async function removePortfolioPhoto(id: string): Promise<boolean> {
   const all = await readManifest()

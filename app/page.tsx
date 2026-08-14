@@ -1,5 +1,6 @@
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { SiteNav } from "@/components/site-nav";
 import { Preloader } from "@/components/preloader";
 import { EventBanner } from "@/components/event-banner";
 import { Hero } from "@/components/hero";
@@ -20,6 +21,7 @@ export default function Page() {
       <Preloader />
       <SmoothScroll />
       <ScrollProgress />
+      <SiteNav />
       <main className="w-full bg-charcoal">
         <Hero />
         <EventBanner />

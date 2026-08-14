@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SiteNav } from "@/components/site-nav";
 import { PortfolioCarousel, type CarouselPhoto } from "@/components/portfolio-carousel";
 import { portfolioGroups } from "@/lib/portfolio-groups";
 import { portfolioGalleries } from "@/lib/portfolio-data";
-import { listPortfolioPhotos } from "@/lib/server/portfolio-store";
+import { listPortfolioPhotos, albumSlug } from "@/lib/server/portfolio-store";
 
 export const metadata: Metadata = {
   title: "Portfólio | Magon Fotografia",
@@ -42,6 +43,7 @@ export default async function PortfolioPage() {
         alt: p.alt,
         title: p.title,
         note: p.note,
+        href: p.title ? `/coberturas/${albumSlug(p.title)}` : undefined,
       }));
       // Admin-added photos lead, curated seed follows.
       const photos = [...added, ...seed].slice(0, MAX_PER_CAROUSEL);
@@ -52,17 +54,8 @@ export default async function PortfolioPage() {
   return (
     <>
       <SmoothScroll />
+      <SiteNav />
       <main className="min-h-screen bg-charcoal text-cream">
-        <div className="fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-6 py-5 md:px-12">
-          <Link href="/" className="focus-ring micro-label text-cream mix-blend-difference">
-            ← Início
-          </Link>
-          <Link href="/" className="focus-ring font-display text-xl text-cream mix-blend-difference">
-            MAGON
-          </Link>
-          <span className="micro-label text-cream mix-blend-difference">Portfólio</span>
-        </div>
-
         <section className="flex min-h-[86svh] flex-col justify-end px-6 pb-[10vh] pt-32 md:px-12">
           <p className="micro-label mb-8 text-muted-foreground">[ Melhores trabalhos ]</p>
           <h1 className="font-display text-[20vw] leading-[0.8] text-warm-white md:text-[13vw]">

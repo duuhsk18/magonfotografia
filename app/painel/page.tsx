@@ -13,7 +13,50 @@ interface Photo {
   createdAt: number;
 }
 
-type Status = { kind: "idle" | "ok" | "error"; text?: string };
+interface UploadError {
+  name: string;
+  reason: string;
+}
+interface UploadResult {
+  count: number;
+  errors: UploadError[];
+}
+
+/**
+ * Downscale + re-encode in the browser before upload:
+ *  - keeps every request well under the published panel's ~4.5MB limit
+ *  - produces web-optimized WEBP so the site stays fast
+ * Returns null when the browser can't decode the file (e.g. HEIC) so the
+ * caller falls back to the original and the server reports a clear reason.
+ */
+async function optimizeImage(file: File): Promise<File | null> {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return null;
+  try {
+    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const maxDim = 2400;
+    const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      bitmap.close();
+      return null;
+    }
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close();
+    const blob: Blob | null = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/webp", 0.86),
+    );
+    if (!blob) return null;
+    const base = file.name.replace(/\.[^.]+$/, "") || "foto";
+    return new File([blob], `${base}.webp`, { type: "image/webp" });
+  } catch {
+    return null;
+  }
+}
 
 export default function PainelPage() {
   const [group, setGroup] = useState(portfolioGroups[0].key);
@@ -23,7 +66,8 @@ export default function PainelPage() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [result, setResult] = useState<UploadResult | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const activeGroup = portfolioGroups.find((g) => g.key === group)!;
@@ -53,35 +97,54 @@ export default function PainelPage() {
       const list = Array.from(files);
       if (list.length === 0) return;
       setUploading(true);
-      setStatus({ kind: "idle" });
-      try {
-        const form = new FormData();
-        form.append("group", group);
-        if (title.trim()) form.append("title", title.trim());
-        if (note.trim()) form.append("note", note.trim());
-        for (const file of list) form.append("files", file);
+      setResult(null);
+      setProgress({ done: 0, total: list.length });
 
-        const res = await fetch("/api/admin/portfolio/upload", { method: "POST", body: form });
-        const data = await res.json();
-        if (!res.ok) {
-          setStatus({ kind: "error", text: data?.error ?? "Falha no envio." });
-        } else {
-          const n = data.created?.length ?? 0;
-          const skipped = data.skipped?.length ?? 0;
-          setStatus({
-            kind: "ok",
-            text: `${n} foto${n === 1 ? "" : "s"} adicionada${n === 1 ? "" : "s"}${
-              skipped ? ` · ${skipped} ignorada(s)` : ""
-            }.`,
-          });
-          await loadPhotos(group);
+      let count = 0;
+      const errors: UploadError[] = [];
+
+      // One request per file: a bad/large photo never aborts the whole batch,
+      // and each request stays small (the published panel caps a request at ~4MB).
+      for (const file of list) {
+        try {
+          const prepared = (await optimizeImage(file)) ?? file;
+
+          const form = new FormData();
+          form.append("group", group);
+          if (title.trim()) form.append("title", title.trim());
+          if (note.trim()) form.append("note", note.trim());
+          form.append("files", prepared);
+
+          const res = await fetch("/api/admin/portfolio/upload", { method: "POST", body: form });
+
+          if (res.status === 413) {
+            errors.push({ name: file.name, reason: "muito grande para o painel publicado (máx ~4MB). Reduza a foto ou use o painel local." });
+          } else {
+            let data: { created?: unknown[]; skipped?: { reason?: string }[]; error?: string } | null = null;
+            try {
+              data = await res.json();
+            } catch {
+              /* server returned non-JSON (e.g. a proxy error page) */
+            }
+            if (res.ok && data?.created?.length) {
+              count += data.created.length;
+            } else if (data?.skipped?.length) {
+              errors.push({ name: file.name, reason: data.skipped[0]?.reason ?? "ignorada" });
+            } else {
+              errors.push({ name: file.name, reason: data?.error ?? `falhou (HTTP ${res.status})` });
+            }
+          }
+        } catch {
+          errors.push({ name: file.name, reason: "erro de conexão (arquivo grande? conexão caiu?)" });
         }
-      } catch {
-        setStatus({ kind: "error", text: "Erro de conexão." });
-      } finally {
-        setUploading(false);
-        if (inputRef.current) inputRef.current.value = "";
+        setProgress((p) => (p ? { done: p.done + 1, total: p.total } : p));
       }
+
+      setResult({ count, errors });
+      await loadPhotos(group);
+      setUploading(false);
+      setProgress(null);
+      if (inputRef.current) inputRef.current.value = "";
     },
     [group, title, note, loadPhotos],
   );
@@ -114,6 +177,9 @@ export default function PainelPage() {
         <div>
           <p className="micro-label text-muted-foreground">Painel Magon</p>
           <h1 className="font-display text-4xl text-warm-white md:text-5xl">Portfólio</h1>
+          <p className="mt-2 max-w-md text-xs text-cream/50">
+            Tudo que você sobe entra no site na hora — não precisa salvar.
+          </p>
         </div>
         <div className="flex items-center gap-3">
           <a
@@ -179,8 +245,9 @@ export default function PainelPage() {
         </label>
       </div>
       <p className="mb-4 text-xs text-cream/45">
-        Título e descrição valem para as próximas fotos que você subir. Aparecem como legenda no site.
-        Deixe em branco se não quiser legenda.
+        Título e descrição valem para as próximas fotos que você subir. Fotos com o mesmo título
+        viram uma <strong className="text-cream/70">Cobertura</strong> com página e link próprios (em /coberturas),
+        além de entrarem no carrossel da categoria. Deixe o título em branco pra só adicionar ao portfólio.
       </p>
 
       {/* Dropzone */}
@@ -209,22 +276,48 @@ export default function PainelPage() {
           onChange={(e) => e.target.files && upload(e.target.files)}
         />
         <p className="font-display text-3xl text-warm-white md:text-4xl">
-          {uploading ? "Enviando…" : "Arraste fotos aqui"}
+          {uploading
+            ? progress
+              ? `Enviando ${progress.done}/${progress.total}…`
+              : "Enviando…"
+            : "Arraste fotos aqui"}
         </p>
         <p className="mt-3 max-w-md text-sm text-cream/60">
-          ou clique para escolher. Vão para <strong className="text-cream">{activeGroup.title}</strong>.
-          JPG, PNG ou WEBP · até 20MB cada.
+          ou clique para escolher. Vão para <strong className="text-cream">{activeGroup.title}</strong> e
+          entram no site na hora. JPG, PNG ou WEBP <span className="text-cream/40">(iPhone: exporte como JPG)</span>.
         </p>
       </div>
 
-      {status.kind !== "idle" && (
-        <p
-          className={`mb-8 text-sm ${
-            status.kind === "ok" ? "text-emerald-400" : "text-red-400"
-          }`}
-        >
-          {status.text}
-        </p>
+      {result && (
+        <div className="mb-8 space-y-3">
+          {result.count > 0 && (
+            <p className="text-sm text-emerald-400">
+              ✓ {result.count} foto{result.count === 1 ? "" : "s"} no ar no site.{" "}
+              <a
+                href="/portfolio"
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2 hover:text-emerald-300"
+              >
+                Ver no site ↗
+              </a>
+            </p>
+          )}
+          {result.errors.length > 0 && (
+            <div className="border border-red-500/30 bg-red-500/5 p-4">
+              <p className="text-sm font-medium text-red-400">
+                {result.errors.length} foto{result.errors.length === 1 ? " não subiu" : "s não subiram"} — motivo:
+              </p>
+              <ul className="mt-2 space-y-1 text-xs text-red-300/90">
+                {result.errors.map((e, i) => (
+                  <li key={`${e.name}-${i}`}>
+                    <span className="text-cream/70">{e.name}</span> — {e.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )}
 
       {/* Current photos */}
