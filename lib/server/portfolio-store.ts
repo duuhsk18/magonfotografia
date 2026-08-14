@@ -17,6 +17,7 @@ export interface StoredPhoto {
   alt: string
   title?: string // album title shown as a caption on the site
   note?: string // "o que é" — short description
+  focalPoint?: string // CSS object-position value (e.g. "center 30%", "50% 20%")
   createdAt: number
 }
 

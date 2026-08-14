@@ -72,15 +72,16 @@ export default async function CoberturaPage({
             <div
               key={photo.id}
               className={`relative overflow-hidden bg-charcoal-soft ${
-                i % 5 === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[4/5]"
+                i % 5 === 0 ? "col-span-2 aspect-[16/10]" : "aspect-[3/4]"
               }`}
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(max-width: 768px) 50vw, 33vw"
+                sizes={i % 5 === 0 ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 50vw, 33vw"}
                 className="object-cover transition duration-700 hover:scale-105"
+                style={{ objectPosition: photo.focalPoint ?? "center 25%" }}
                 priority={i === 0}
               />
             </div>
