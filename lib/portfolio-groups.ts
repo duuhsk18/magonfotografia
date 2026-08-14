@@ -30,7 +30,7 @@ export const portfolioGroups: PortfolioGroup[] = [
     seedSlugs: ["cobertura-eventos-rave", "cobertura-eventos-bares-e-clubs"],
     seedLimit: 18,
     featured: true,
-    objectPosition: "center 40%",
+    objectPosition: "center 25%",
   },
   {
     key: "coberturas-cultura",
@@ -40,7 +40,7 @@ export const portfolioGroups: PortfolioGroup[] = [
     href: "/galerias/cobertura-eventos-workshop-joseph-pura-arte-tatto",
     seedSlugs: ["cobertura-eventos-workshop-joseph-pura-arte-tatto"],
     seedLimit: 16,
-    objectPosition: "center 38%",
+    objectPosition: "center 20%",
   },
   {
     key: "automotivo-marcas",

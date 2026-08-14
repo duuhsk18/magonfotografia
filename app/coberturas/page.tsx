@@ -69,6 +69,7 @@ export default async function CoberturasPage() {
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  style={{ objectPosition: "center 20%" }}
                   priority={index < 2}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/25 to-transparent" />

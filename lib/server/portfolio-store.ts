@@ -160,3 +160,18 @@ export async function removePortfolioPhoto(id: string): Promise<boolean> {
   }
   return true
 }
+
+/** Rename an album (changes the title field on all photos that share the same title). */
+export async function renameAlbum(oldTitle: string, newTitle: string): Promise<boolean> {
+  const all = await readManifest()
+  let found = false
+  for (const photo of all) {
+    if (photo.title === oldTitle) {
+      photo.title = newTitle
+      found = true
+    }
+  }
+  if (!found) return false
+  await writeManifest(all)
+  return true
+}
