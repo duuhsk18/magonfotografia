@@ -24,6 +24,10 @@ function formatDate(ms: number): string {
 
 export default async function CoberturasPage() {
   const albums = await listAlbums();
+  // Filter out 'CONNECTIOHM 2026' from the main list
+  const hiddenAlbumSlugs = new Set(['connectiohm-2026']);
+  const visibleAlbums = albums.filter((a) => !hiddenAlbumSlugs.has(a.slug));
+  const hiddenAlbums = albums.filter((a) => hiddenAlbumSlugs.has(a.slug));
 
   return (
     <>
@@ -40,7 +44,7 @@ export default async function CoberturasPage() {
           </p>
         </section>
 
-        {albums.length === 0 ? (
+        {visibleAlbums.length === 0 && hiddenAlbums.length === 0 ? (
           <section className="border-t border-border px-6 py-[14vh] md:px-12">
             <p className="max-w-xl font-serif text-2xl italic text-cream/60 md:text-3xl">
               As coberturas mais recentes aparecem aqui assim que são publicadas.
@@ -54,7 +58,7 @@ export default async function CoberturasPage() {
           </section>
         ) : (
           <section className="grid gap-4 border-t border-border px-6 py-[8vh] md:grid-cols-2 md:px-12 lg:grid-cols-3">
-            {albums.map((album, index) => (
+            {visibleAlbums.map((album, index) => (
               <Link
                 key={album.slug}
                 href={`/coberturas/${album.slug}`}
@@ -86,6 +90,30 @@ export default async function CoberturasPage() {
                   ) : null}
                 </div>
               </Link>
+            ))}
+            {/* Hidden albums shown as "em breve" */}
+            {hiddenAlbums.map((album) => (
+              <div
+                key={album.slug}
+                className="focus-ring group relative min-h-[58vh] overflow-hidden bg-charcoal-soft"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <Image
+                  src={album.cover}
+                  alt={`${album.title} — Magon Fotografia`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover opacity-20"
+                  style={{ objectPosition: "center 20%" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center">
+                    <p className="micro-label mb-4 text-cream/50">EM BREVE</p>
+                    <h3 className="font-display text-3xl text-warm-white md:text-2xl">{album.title}</h3>
+                  </div>
+                </div>
+              </div>
             ))}
           </section>
         )}
