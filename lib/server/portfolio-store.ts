@@ -18,6 +18,7 @@ export interface StoredPhoto {
   title?: string // album title shown as a caption on the site
   note?: string // "o que é" — short description
   focalPoint?: string // CSS object-position value (e.g. "center 30%", "50% 20%")
+  order?: number // manual sort position within an album (lowest first); undefined = end of album
   createdAt: number
 }
 
@@ -107,6 +108,7 @@ export function albumSlug(title: string): string {
 /**
  * Group admin-uploaded photos into albums ("coberturas") by their title.
  * Photos without a title are not coberturas. Newest album first. Never throws.
+ * Photos within each album are sorted by manual order field (if set), with fallback to createdAt desc.
  */
 export async function listAlbums(): Promise<Album[]> {
   try {
@@ -121,7 +123,13 @@ export async function listAlbums(): Promise<Album[]> {
 
     const albums: Album[] = []
     for (const [title, photos] of byTitle) {
-      const sorted = [...photos].sort((a, b) => b.createdAt - a.createdAt)
+      const sorted = [...photos].sort((a, b) => {
+        // Sort by order (ascending), with fallback to createdAt (descending)
+        const aOrder = a.order ?? Infinity
+        const bOrder = b.order ?? Infinity
+        if (aOrder !== bOrder) return aOrder - bOrder
+        return b.createdAt - a.createdAt
+      })
       albums.push({
         slug: albumSlug(title),
         title,
@@ -168,6 +176,23 @@ export async function renameAlbum(oldTitle: string, newTitle: string): Promise<b
   for (const photo of all) {
     if (photo.title === oldTitle) {
       photo.title = newTitle
+      found = true
+    }
+  }
+  if (!found) return false
+  await writeManifest(all)
+  return true
+}
+
+/** Reorder photos within an album by their ID sequence. Assigns order field based on position. */
+export async function reorderAlbumPhotos(title: string, orderedIds: string[]): Promise<boolean> {
+  const all = await readManifest()
+  let found = false
+  for (let i = 0; i < orderedIds.length; i++) {
+    const id = orderedIds[i]
+    const photo = all.find((p) => p.title === title && p.id === id)
+    if (photo) {
+      photo.order = i
       found = true
     }
   }

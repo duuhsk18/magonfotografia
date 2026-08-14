@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { portfolioGroups } from "@/lib/portfolio-groups";
+import { ReorderModal } from "@/components/admin/reorder-modal";
 
 interface Photo {
   id: string;
@@ -68,6 +69,8 @@ export default function PainelPage() {
   const [dragging, setDragging] = useState(false);
   const [result, setResult] = useState<UploadResult | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [reorderModalOpen, setReorderModalOpen] = useState(false);
+  const [reorderAlbumTitle, setReorderAlbumTitle] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const activeGroup = portfolioGroups.find((g) => g.key === group)!;
@@ -170,6 +173,36 @@ export default function PainelPage() {
     await fetch("/api/admin/logout", { method: "POST" });
     window.location.href = "/";
   }, []);
+
+  const handleOpenReorderModal = useCallback((albumTitle: string) => {
+    setReorderAlbumTitle(albumTitle);
+    setReorderModalOpen(true);
+  }, []);
+
+  const handleReorderSave = useCallback(
+    async (orderedIds: string[]) => {
+      if (!reorderAlbumTitle) return;
+      try {
+        const res = await fetch("/api/admin/portfolio/reorder", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ title: reorderAlbumTitle, orderedIds }),
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          console.error("Reorder failed:", data.error);
+          alert(`Erro: ${data.error ?? "falha ao salvar ordem"}`);
+        } else {
+          // Reload photos to reflect new order
+          await loadPhotos(group);
+        }
+      } catch (error) {
+        console.error("Reorder error:", error);
+        alert("Erro ao salvar a ordem");
+      }
+    },
+    [reorderAlbumTitle, group, loadPhotos],
+  );
 
   return (
     <main className="min-h-screen bg-charcoal px-5 py-8 text-cream md:px-12">
@@ -336,35 +369,94 @@ export default function PainelPage() {
           no carrossel.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {photos.map((photo) => (
-            <div key={photo.id} className="group relative aspect-[3/4] overflow-hidden bg-charcoal-soft">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" />
-              {photo.title ? (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 to-transparent p-2">
-                  <p className="truncate text-xs font-medium text-cream" title={photo.title}>
-                    {photo.title}
-                  </p>
-                  {photo.note ? (
-                    <p className="truncate text-[10px] text-cream/60" title={photo.note}>
-                      {photo.note}
-                    </p>
-                  ) : null}
+        (() => {
+          // Group photos by album title for reorder buttons
+          const albumGroups = new Map<string, Photo[]>();
+          const standalone: Photo[] = [];
+          for (const photo of photos) {
+            if (photo.title) {
+              const bucket = albumGroups.get(photo.title) ?? [];
+              bucket.push(photo);
+              albumGroups.set(photo.title, bucket);
+            } else {
+              standalone.push(photo);
+            }
+          }
+          const sections: { albumTitle: string | null; items: Photo[] }[] = [];
+          for (const [albumTitle, items] of albumGroups) {
+            sections.push({ albumTitle, items });
+          }
+          if (standalone.length > 0) {
+            sections.push({ albumTitle: null, items: standalone });
+          }
+
+          return (
+            <div className="space-y-8">
+              {sections.map((section) => (
+                <div key={section.albumTitle ?? "__standalone"}>
+                  {section.albumTitle && (
+                    <div className="mb-3 flex items-center gap-3">
+                      <p className="text-sm font-medium text-cream">{section.albumTitle}</p>
+                      <span className="text-xs text-cream/50">{section.items.length} fotos</span>
+                      {section.items.length >= 2 && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenReorderModal(section.albumTitle!)}
+                          className="focus-ring micro-label border border-border px-3 py-1.5 text-cream/80 transition hover:border-cream hover:text-cream"
+                        >
+                          ↕ Reordenar
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                    {section.items.map((photo) => (
+                      <div key={photo.id} className="group relative aspect-[3/4] overflow-hidden bg-charcoal-soft">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" />
+                        {photo.title ? (
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/90 to-transparent p-2">
+                            <p className="truncate text-xs font-medium text-cream" title={photo.title}>
+                              {photo.title}
+                            </p>
+                            {photo.note ? (
+                              <p className="truncate text-[10px] text-cream/60" title={photo.note}>
+                                {photo.note}
+                              </p>
+                            ) : null}
+                          </div>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => remove(photo.id)}
+                          className="focus-ring absolute right-2 top-2 flex h-8 w-8 items-center justify-center bg-charcoal/80 text-sm text-cream opacity-0 transition group-hover:opacity-100 hover:bg-red-500 hover:text-white"
+                          aria-label="Remover foto"
+                          title="Remover do portfólio"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              ) : null}
-              <button
-                type="button"
-                onClick={() => remove(photo.id)}
-                className="focus-ring absolute right-2 top-2 flex h-8 w-8 items-center justify-center bg-charcoal/80 text-sm text-cream opacity-0 transition group-hover:opacity-100 hover:bg-red-500 hover:text-white"
-                aria-label="Remover foto"
-                title="Remover do portfólio"
-              >
-                ✕
-              </button>
+              ))}
             </div>
-          ))}
-        </div>
+          );
+        })()
+      )}
+
+      {/* Reorder Modal */}
+      {reorderAlbumTitle && (
+        <ReorderModal
+          albumTitle={reorderAlbumTitle}
+          photos={photos.filter((p) => p.title === reorderAlbumTitle)}
+          isOpen={reorderModalOpen}
+          onClose={() => {
+            setReorderModalOpen(false);
+            setReorderAlbumTitle(null);
+          }}
+          onSave={handleReorderSave}
+        />
       )}
     </main>
   );
