@@ -117,7 +117,7 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
       </section>
 
       {/* ============================ INTRO ============================ */}
-      <section className="border-b border-border px-6 py-16 md:px-12 md:py-24">
+      <section id="dia-07" className="border-b border-border px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-4xl">
           <p className="micro-label mb-6 text-amber-400">07 de agosto · Night One</p>
           <p className="text-2xl leading-snug text-warm-white md:text-4xl md:leading-[1.15]">
@@ -200,7 +200,7 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
       </section>
 
       {/* ============================ NOITE 02 · 08.08 ============================ */}
-      <section className="border-t border-border bg-charcoal-soft px-6 py-16 md:px-12 md:py-24">
+      <section id="dia-08" className="border-t border-border bg-charcoal-soft px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -242,7 +242,7 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
       </section>
 
       {/* ============================ NOITE 03 · 14.08 ============================ */}
-      <section className="border-t border-border px-6 py-16 md:px-12 md:py-24">
+      <section id="dia-14" className="border-t border-border px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <div>
@@ -294,6 +294,29 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
               {rodeioDia14DennisImages.map((img) => (
                 <GridImg key={img.src} img={img} className="aspect-[2/3]" />
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ NOITE 04 · 15.08 · EM BREVE ============================ */}
+      <section id="dia-15" className="border-t border-border bg-charcoal-soft px-6 py-16 md:px-12 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="micro-label mb-3 inline-block text-amber-400">Night 04 · 15.08</span>
+              <h2 className="font-display text-5xl leading-[0.9] text-warm-white md:text-7xl">Noite 04</h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+              15 de agosto de 2026 — encerramento do Rodeio Fest 2026.
+            </p>
+          </div>
+          <div className="flex aspect-[16/7] items-center justify-center rounded-2xl border border-border bg-charcoal/60">
+            <div className="text-center">
+              <span className="rounded-full border border-amber-500/30 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-400">
+                Em breve
+              </span>
+              <p className="mt-4 text-lg text-cream/60">Cobertura da noite de encerramento — fotos em processamento.</p>
             </div>
           </div>
         </div>
