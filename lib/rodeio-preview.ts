@@ -140,3 +140,52 @@ export const rodeioDia08PublicoImages: RodeioImage[] = [
   { src: '/images/rodeio-08/rodeio08-publico-02.webp', alt: 'Público na arena acompanhando a noite — Rodeio Fest 2026, 08.08' },
   { src: '/images/rodeio-08/rodeio08-publico-03.webp', alt: 'Chamas no palco e público em festa — Rodeio Fest 2026, 08.08' },
 ]
+
+/* ============================================================================
+ * NOITE 03 — 14.08 · Lucylla & Luciana, Zé Neto & Cristiano, Dennis DJ
+ * ==========================================================================*/
+
+export const rodeioDia14 = {
+  nightLabel: 'Night 03 · 14.08',
+  dateLabel: '14 de agosto de 2026',
+  dateShort: '14.08',
+  acts: ['Lucylla & Luciana', 'Zé Neto & Cristiano', 'Dennis DJ'],
+}
+
+/** Foto de destaque (paisagem) — noite de 14.08. */
+export const rodeioDia14Feature: RodeioImage = {
+  src: '/images/rodeio-14/rodeio14-feature.webp',
+  alt: 'Dennis DJ no palco principal — Rodeio Fest 2026, 14.08',
+}
+
+/** Lucylla & Luciana — palco, noite de 14.08. */
+export const rodeioDia14LucyllaImages: RodeioImage[] = [
+  { src: '/images/rodeio-14/rodeio14-lucylla-01.webp', alt: 'Lucylla & Luciana no palco — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-lucylla-02.webp', alt: 'Lucylla & Luciana cantando — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-lucylla-03.webp', alt: 'Lucylla & Luciana durante o show — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-lucylla-04.webp', alt: 'Lucylla & Luciana ao microfone — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-lucylla-05.webp', alt: 'Lucylla & Luciana na performance — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-lucylla-06.webp', alt: 'Lucylla & Luciana no palco com a banda — Rodeio Fest 2026, 14.08' },
+]
+
+/** Zé Neto & Cristiano — palco, noite de 14.08. */
+export const rodeioDia14ZeNetoImages: RodeioImage[] = [
+  { src: '/images/rodeio-14/rodeio14-zeneto-01.webp', alt: 'Zé Neto & Cristiano no palco — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-02.webp', alt: 'Zé Neto & Cristiano durante o show — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-03.webp', alt: 'Zé Neto & Cristiano cantando — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-04.webp', alt: 'Zé Neto & Cristiano ao microfone — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-05.webp', alt: 'Zé Neto & Cristiano na arena — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-06.webp', alt: 'Zé Neto & Cristiano com o público — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-07.webp', alt: 'Zé Neto & Cristiano sob a luz do palco — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-zeneto-08.webp', alt: 'Zé Neto & Cristiano na performance — Rodeio Fest 2026, 14.08' },
+]
+
+/** Dennis DJ — palco, noite de 14.08. */
+export const rodeioDia14DennisImages: RodeioImage[] = [
+  { src: '/images/rodeio-14/rodeio14-dennis-01.webp', alt: 'Dennis DJ na mesa de som — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-dennis-02.webp', alt: 'Dennis DJ animando o público — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-dennis-03.webp', alt: 'Dennis DJ no palco — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-dennis-04.webp', alt: 'Dennis DJ durante a performance — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-dennis-05.webp', alt: 'Dennis DJ com efeitos de luz — Rodeio Fest 2026, 14.08' },
+  { src: '/images/rodeio-14/rodeio14-dennis-06.webp', alt: 'Dennis DJ de frente para a plateia — Rodeio Fest 2026, 14.08' },
+]

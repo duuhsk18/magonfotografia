@@ -18,6 +18,11 @@ import {
   rodeioDia08Feature,
   rodeioDia08ArtistaImages,
   rodeioDia08PublicoImages,
+  rodeioDia14,
+  rodeioDia14Feature,
+  rodeioDia14LucyllaImages,
+  rodeioDia14ZeNetoImages,
+  rodeioDia14DennisImages,
 } from '@/lib/rodeio-preview'
 
 /**
@@ -232,6 +237,64 @@ export function RodeioCoverage({ showExclusive = false }: { showExclusive?: bool
             {rodeioDia08PublicoImages.map((img) => (
               <GridImg key={img.src} img={img} className="aspect-[16/10]" />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================ NOITE 03 · 14.08 ============================ */}
+      <section className="border-t border-border px-6 py-16 md:px-12 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span className="micro-label mb-3 inline-block text-amber-400">{rodeioDia14.nightLabel}</span>
+              <h2 className="font-display text-5xl leading-[0.9] text-warm-white md:text-7xl">Noite 03</h2>
+            </div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+              {rodeioDia14.dateLabel} — a noite de <strong className="text-cream">{rodeioDia14.acts.join(', ')}</strong>,
+              do palco ao público.
+            </p>
+          </div>
+
+          {/* Feature landscape */}
+          <div data-protected className="relative mb-4 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-charcoal">
+            <Image
+              src={rodeioDia14Feature.src}
+              alt={rodeioDia14Feature.alt}
+              fill
+              draggable={false}
+              sizes="100vw"
+              className="pointer-events-none object-cover transition-transform duration-700 hover:scale-[1.03]"
+            />
+          </div>
+
+          {/* Lucylla & Luciana */}
+          <div className="mb-8">
+            <h3 className="mb-4 text-2xl font-display text-warm-white md:text-3xl">Lucylla &amp; Luciana</h3>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              {rodeioDia14LucyllaImages.map((img) => (
+                <GridImg key={img.src} img={img} className="aspect-[2/3]" />
+              ))}
+            </div>
+          </div>
+
+          {/* Zé Neto & Cristiano */}
+          <div className="mb-8">
+            <h3 className="mb-4 text-2xl font-display text-warm-white md:text-3xl">Zé Neto &amp; Cristiano</h3>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+              {rodeioDia14ZeNetoImages.map((img) => (
+                <GridImg key={img.src} img={img} className="aspect-[2/3]" />
+              ))}
+            </div>
+          </div>
+
+          {/* Dennis DJ */}
+          <div>
+            <h3 className="mb-4 text-2xl font-display text-warm-white md:text-3xl">Dennis DJ</h3>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+              {rodeioDia14DennisImages.map((img) => (
+                <GridImg key={img.src} img={img} className="aspect-[2/3]" />
+              ))}
+            </div>
           </div>
         </div>
       </section>
