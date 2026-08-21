@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const WHATSAPP = "5516999942889";
-
 interface FormData {
   nome: string;
   negocio: string;
@@ -24,32 +22,31 @@ const INITIAL: FormData = {
 export function BriefingForm(): React.JSX.Element {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<FormData>(INITIAL);
-  const [enviado, setEnviado] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
-  const totalSteps = 6; // intro + 4 perguntas + fim
+  const totalSteps = 6;
   const next = () => setStep((s) => Math.min(s + 1, totalSteps - 1));
   const prev = () => setStep((s) => Math.max(s - 1, 0));
   const update = (field: keyof FormData, value: string) => setData((d) => ({ ...d, [field]: value }));
 
   const progress = Math.round((step / (totalSteps - 1)) * 100);
 
-  const enviarWhatsApp = () => {
-    const msg = `Oi Eduardo! Preenchi o briefing:
-
-*${data.nome}*
-📍 ${data.negocio}
-
-💬 Momento atual:
-${data.momento}
-
-🎯 O que eu quero:
-${data.sonho}
-
-📅 Melhor horário:
-${data.horario}`;
-
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
-    setEnviado(true);
+  const enviar = async () => {
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/briefing", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        setStatus("done");
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -165,43 +162,80 @@ ${data.horario}`;
                     className="input-field min-h-[80px] resize-none"
                     autoFocus
                   />
-                  <NavButtons onNext={next} onPrev={prev} disabled={!data.horario} nextLabel="Finalizar" />
+                  <NavButtons onNext={next} onPrev={prev} disabled={!data.horario} nextLabel="Enviar" />
                 </div>
               )}
 
               {/* ═══ FIM ═══ */}
-              {step === 5 && !enviado && (
+              {step === 5 && (
                 <div className="text-center">
-                  <div className="text-4xl mb-5">👊</div>
-                  <h2 className="font-sans text-2xl md:text-3xl font-bold">
-                    Pronto, <span className="text-[#c9a94e]">{data.nome.split(" ")[0]}</span>!
-                  </h2>
-                  <p className="mt-4 text-sm text-[#e8e2d4]/45 leading-relaxed max-w-sm mx-auto">
-                    Clica no botão abaixo pra me mandar no WhatsApp. Eu vou ler, pensar em algumas ideias e te retorno rápido.
-                  </p>
+                  {status === "idle" && (
+                    <>
+                      <div className="text-4xl mb-5">📋</div>
+                      <h2 className="font-sans text-2xl md:text-3xl font-bold">
+                        Tudo certo, <span className="text-[#c9a94e]">{data.nome.split(" ")[0]}</span>!
+                      </h2>
+                      <p className="mt-4 text-sm text-[#e8e2d4]/45 leading-relaxed max-w-sm mx-auto">
+                        Confirma o envio e eu já recebo suas respostas pra preparar algo personalizado.
+                      </p>
+                      <button
+                        onClick={enviar}
+                        className="mt-8 bg-[#c9a94e] text-[#0a0a0a] px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] rounded-full hover:scale-105 transition-transform shadow-[0_0_40px_rgba(201,169,78,0.15)]"
+                      >
+                        Confirmar envio →
+                      </button>
+                    </>
+                  )}
 
-                  <button
-                    onClick={enviarWhatsApp}
-                    className="mt-8 bg-[#c9a94e] text-[#0a0a0a] px-8 py-4 text-sm font-bold uppercase tracking-[0.12em] rounded-full hover:scale-105 transition-transform shadow-[0_0_40px_rgba(201,169,78,0.15)]"
-                  >
-                    Enviar no WhatsApp →
-                  </button>
-                  <p className="mt-3 text-[10px] text-[#e8e2d4]/20">
-                    Abre o WhatsApp com tudo pronto. Só dar enviar.
-                  </p>
-                </div>
-              )}
+                  {status === "sending" && (
+                    <>
+                      <div className="text-4xl mb-5 animate-pulse">⏳</div>
+                      <p className="text-sm text-[#e8e2d4]/50">Enviando...</p>
+                    </>
+                  )}
 
-              {/* ═══ ENVIADO ═══ */}
-              {enviado && (
-                <div className="text-center">
-                  <div className="text-4xl mb-5">✅</div>
-                  <h2 className="font-sans text-2xl font-bold">
-                    Recebido! Te respondo em breve.
-                  </h2>
-                  <p className="mt-4 text-sm text-[#e8e2d4]/45">
-                    Valeu, {data.nome.split(" ")[0]}. Vou analisar e volto com ideias.
-                  </p>
+                  {status === "done" && (
+                    <>
+                      <div className="text-4xl mb-5">✅</div>
+                      <h2 className="font-sans text-2xl md:text-3xl font-bold">
+                        Recebi, <span className="text-[#c9a94e]">{data.nome.split(" ")[0]}</span>!
+                      </h2>
+                      <p className="mt-4 text-sm text-[#e8e2d4]/45 leading-relaxed max-w-sm mx-auto">
+                        Vou analisar suas respostas e te retorno em breve com algumas ideias pro seu negócio.
+                      </p>
+                      <p className="mt-8 text-xs text-[#e8e2d4]/25">
+                        Pode fechar essa página. Obrigado pelo tempo 🤝
+                      </p>
+                    </>
+                  )}
+
+                  {status === "error" && (
+                    <>
+                      <div className="text-4xl mb-5">⚠️</div>
+                      <h2 className="font-sans text-xl font-bold">
+                        Ops, algo deu errado.
+                      </h2>
+                      <p className="mt-4 text-sm text-[#e8e2d4]/45">
+                        Tenta de novo ou me manda direto no WhatsApp.
+                      </p>
+                      <div className="mt-6 flex flex-col gap-3 items-center">
+                        <button
+                          onClick={enviar}
+                          className="bg-[#c9a94e] text-[#0a0a0a] px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] rounded-full"
+                        >
+                          Tentar novamente
+                        </button>
+                        <a
+                          href={`https://wa.me/5516999942889?text=${encodeURIComponent(`Oi Eduardo! Tentei preencher o formulário mas deu erro. Meu nome é ${data.nome}, ${data.negocio}`)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-[#c9a94e]/70 hover:text-[#c9a94e] transition-colors"
+                        >
+                          Enviar por WhatsApp →
+                        </a>
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
 
@@ -241,7 +275,6 @@ ${data.horario}`;
   );
 }
 
-/* ─── Sub-components ─── */
 function Question({ text }: { text: string }) {
   return (
     <h2 className="font-sans text-xl md:text-2xl font-bold text-[#e8e2d4] mb-4 leading-tight">
