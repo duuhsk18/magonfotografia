@@ -1,0 +1,173 @@
+/**
+ * IDEAS (renomeadas para ARSENAL) — Framework Hormozi $100M Offers
+ *
+ * Cada item agora:
+ * - Foca no RESULTADO pro cliente (não no entregável)
+ * - problema_que_resolve: dor específica
+ * - resultado: o que o cliente GANHA
+ * - prova: por que funciona (lógica, não hype)
+ * - ideal_para: nichos concretos
+ */
+
+export const ARSENAL = [
+  {
+    id: "manifesto-marca",
+    nome: "O MANIFESTO DA MARCA",
+    subtitulo: "O vídeo que faz o cliente escolher VOCÊ — não o concorrente",
+    problema_que_resolve: "Seu concorrente cobra menos. Mas o cliente que vê esse vídeo nem pesquisa preço — já decidiu que é você.",
+    resultado: "Conexão emocional profunda em 3 minutos. A pessoa sente que te conhece antes de mandar mensagem. Funciona fixado no Instagram como uma vitrine que vende 24h.",
+    como_funciona: "Entrevista dirigida + captação cinematográfica + edição com narrativa. Você fala 40 min, eu transformo em 3 min de filme que conta sua história melhor do que você conta sozinho.",
+    beneficios: [
+      "Fecha vendas antes da reunião — o cliente já chega decidido",
+      "Justifica preço premium sem precisar explicar",
+      "Funciona como ativo permanente (não expira como um post)",
+      "Diferencia de 100% dos concorrentes que só postam foto de produto",
+    ],
+    ideal_para: ["Profissionais premium", "Negócios de confiança", "Serviços acima de R$1.000"],
+    cta: "Quero meu manifesto",
+  },
+  {
+    id: "bastidores-premium",
+    nome: "BASTIDORES QUE VENDEM",
+    subtitulo: "Transforme seu processo no argumento que justifica seu preço",
+    problema_que_resolve: "O cliente acha caro porque não vê o trabalho por trás. Quando vê, para de questionar e começa a valorizar.",
+    resultado: "Conteúdo que elimina objeção de preço sem você precisar discutir. O processo fala sozinho. Viraliza porque pessoas adoram ver 'como é feito'.",
+    como_funciona: "Acompanho 1 dia da sua operação. Câmera no ombro, sem roteiro forçado. O resultado é um mini-doc dos bastidores que mostra cuidado, técnica e dedicação de forma natural.",
+    beneficios: [
+      "Elimina '5 estrelas: ótimo atendimento' — mostra em vez de falar",
+      "Viraliza: bastidores são o formato mais compartilhado em 2026",
+      "Justifica qualquer preço — quem vê o trabalho, paga feliz",
+      "1 dia de captação = 8-12 conteúdos prontos",
+    ],
+    ideal_para: ["Restaurantes", "Clínicas", "Marcenaria", "Estética", "Quem cobra acima da média"],
+    cta: "Mostrar meu bastidor",
+  },
+  {
+    id: "estudo-de-caso",
+    nome: "ESTUDO DE CASO CINEMATOGRÁFICO",
+    subtitulo: "Seus melhores clientes vendendo o seu serviço por você",
+    problema_que_resolve: "Depoimento de texto ninguém lê. Estrelinhas viram ruído. Mas quando um cliente REAL conta a transformação em vídeo — isso fecha vendas que anúncio não fecha.",
+    resultado: "Prova social definitiva. O prospect se vê na história do cliente e pensa: 'Se funcionou pra ele, funciona pra mim'. Funciona como anúncio de alta conversão ou material de vendas.",
+    como_funciona: "Seleciono seu melhor cliente. Entrevista dirigida (o que mudou, como era antes, como é agora). Captação dele no ambiente real. Edição com narrativa de transformação.",
+    beneficios: [
+      "10x mais poderoso que depoimento escrito",
+      "Fecha leads que estão em cima do muro há semanas",
+      "Funciona como anúncio pago de altíssima conversão",
+      "O cliente defende você — credibilidade que dinheiro não compra",
+    ],
+    ideal_para: ["Qualquer negócio com cliente satisfeito", "Lançamentos", "Tráfego pago"],
+    cta: "Criar meu estudo de caso",
+  },
+  {
+    id: "filme-fixado",
+    nome: "O FILME DE PERFIL",
+    subtitulo: "O vídeo que trabalha 24h sem você precisar estar online",
+    problema_que_resolve: "Alguém te indica. A pessoa vai no seu Instagram. Vê posts aleatórios. Não entende o que você faz. Sai. Você perdeu um cliente por falta de um vídeo de 60 segundos.",
+    resultado: "Cartão de visitas cinematográfico que fica fixo no perfil. Quem chega, assiste, entende e manda mensagem. Funciona enquanto você dorme, atende, viaja.",
+    como_funciona: "1h de captação + direção. Eu extraio o essencial: quem você é, o que faz, pra quem e por quê. Entrego um filme de 60-90s otimizado pra Instagram (e versão longa pro site).",
+    beneficios: [
+      "Funciona 24h — não depende de você postar todo dia",
+      "Filtra público: quem assiste e fala com você já vem qualificado",
+      "Reduz explicação em vendas — o vídeo faz o trabalho de pré-venda",
+      "Primeira impressão profissional em menos de 60 segundos",
+    ],
+    ideal_para: ["Quem recebe indicação", "Quem tem Instagram parado", "Profissionais liberais"],
+    cta: "Criar meu filme de perfil",
+  },
+  {
+    id: "conteudo-escala",
+    nome: "CONTEÚDO EM ESCALA",
+    subtitulo: "1 gravação. 10+ conteúdos. 2 semanas de feed resolvido",
+    problema_que_resolve: "Você sabe que precisa postar. Mas toda semana é a mesma dor: 'O que eu posto hoje?'. Resultado: perfil parado, oportunidades perdidas, concorrente aparecendo mais.",
+    resultado: "Sai do encontro com 10-15 peças prontas pra publicar. Reels, carrosséis, cortes, stories. Tudo editado, legendado, otimizado. Você só aprova e posta.",
+    como_funciona: "Preparo um roteiro com as perguntas certas pro seu nicho. Gravamos 1-2h. Eu edito e entrego pacote completo dividido por formato e plataforma. Você posta quando quiser.",
+    beneficios: [
+      "Elimina 'o que postar?' por 2+ semanas de uma vez",
+      "1 manhã de gravação = conteúdo pra 15 dias",
+      "Você não precisa pensar em roteiro, edição ou legenda",
+      "Cada resposta vira um conteúdo que atrai cliente no Google/IG",
+    ],
+    ideal_para: ["Quem não tem tempo", "Quem não sabe o que postar", "Profissionais ocupados"],
+    cta: "Resolver meu conteúdo",
+  },
+  {
+    id: "tour-que-converte",
+    nome: "TOUR QUE CONVERTE",
+    subtitulo: "Elimine a ansiedade da primeira visita antes dela acontecer",
+    problema_que_resolve: "O cliente quer ir mas não conhece o lugar. Tem medo de não gostar, de ser caro, de ser diferente do que imaginou. Resultado: não vai. Vai no concorrente que postou o tour.",
+    resultado: "O cliente 'visita' seu espaço antes de ir. Chega seguro, relaxado e com expectativa. Taxa de no-show cai. Taxa de conversão sobe.",
+    como_funciona: "Captação guiada do espaço completo. Entrada, recepção, ambiente, equipe, produto/serviço. Edição limpa com música e corte rítmico. Funciona como Reel ou fixado.",
+    beneficios: [
+      "Elimina medo do desconhecido — o cliente já 'conhece' antes de ir",
+      "Reduz no-show (o prospect já se comprometeu visualmente)",
+      "Mostra profissionalismo sem dizer uma palavra",
+      "Simples de produzir, resultado desproporcional",
+    ],
+    ideal_para: ["Clínicas", "Academias", "Restaurantes", "Estúdios", "Salões"],
+    cta: "Criar meu tour",
+  },
+  {
+    id: "produto-cinema",
+    nome: "PRODUTO CINEMATOGRÁFICO",
+    subtitulo: "A qualidade do vídeo define a percepção de preço do produto",
+    problema_que_resolve: "Mesmo produto. Foto de celular = parece R$30. Filme cinematográfico = parece R$300. A imagem não mostra o produto — ela define quanto o cliente aceita pagar.",
+    resultado: "Produto filmado com a mesma qualidade de marca premium. Movimento, textura, luz, detalhe. O cliente olha e pensa 'isso é caro — e eu quero'.",
+    como_funciona: "Setup de estúdio ou locação. Iluminação controlada. Macro, slow motion, drone quando faz sentido. Entrego 3-5 versões: Reel, story, site, anúncio, banner.",
+    beneficios: [
+      "Eleva percepção de preço sem mudar o produto",
+      "Funciona como anúncio de alto desempenho",
+      "Faz o produto vender sozinho — sem textão",
+      "Material reutilizável por meses (não tem validade)",
+    ],
+    ideal_para: ["Gastronomia", "E-commerce", "Produtos artesanais", "Lançamentos"],
+    cta: "Filmar meu produto",
+  },
+  {
+    id: "autoridade-serie",
+    nome: "SÉRIE DE AUTORIDADE",
+    subtitulo: "Vire a referência do seu mercado em 30 dias de conteúdo",
+    problema_que_resolve: "Você é bom no que faz. Mas no Instagram parece mais um. Seus concorrentes com metade da sua competência aparecem mais — porque postam. Você não.",
+    resultado: "Série de 8-12 episódios curtos onde você responde, ensina, destrói mitos. Publicação semanal por 1-3 meses. O algoritmo te empurra. O público te reconhece.",
+    como_funciona: "Gravo as perguntas que seu público mais faz. Cada resposta vira 1 episódio. Edição com corte rítmico, legenda e identidade visual. Entrego tudo de uma vez — você só programa.",
+    beneficios: [
+      "Posiciona como autoridade de forma acelerada",
+      "Algoritmo favorece consistência — série é consistência pronta",
+      "1 gravação = 2-3 meses de presença contínua",
+      "Público volta, salva, compartilha — alcance orgânico real",
+    ],
+    ideal_para: ["Saúde", "Direito", "Finanças", "Educação", "Qualquer expert técnico"],
+    cta: "Criar minha série",
+  },
+  {
+    id: "campanha-completa",
+    nome: "CAMPANHA COMPLETA",
+    subtitulo: "Uma ideia → presença dominante por 30 dias",
+    problema_que_resolve: "Um post morre em 24h. Uma campanha completa mantém você presente por semanas. Enquanto o concorrente posta e some, você domina o feed do seu público.",
+    resultado: "Pacote de 10-15 peças derivadas de 1 conceito: filme principal, teasers, Reels, fotos, stories, depoimentos, bastidores. Presença contínua sem gravar toda semana.",
+    como_funciona: "Definimos 1 ideia/conceito central (lançamento, data sazonal, campanha). Produção de 1 dia. Entrego todas as peças prontas com calendário de publicação sugerido.",
+    beneficios: [
+      "Eficiência máxima: 1 dia = 30 dias de presença",
+      "Coerência visual — tudo com mesma identidade e qualidade",
+      "Domina a atenção do seu público enquanto concorrente some",
+      "Funciona como lançamento, branding ou campanha de vendas",
+    ],
+    ideal_para: ["Lançamentos", "Datas sazonais", "Inaugurações", "Promoções estratégicas"],
+    cta: "Montar minha campanha",
+  },
+  {
+    id: "retrato-autoridade",
+    nome: "RETRATO DE AUTORIDADE",
+    subtitulo: "A diferença entre 'mais um profissional' e 'é ESSE que eu quero'",
+    problema_que_resolve: "Em serviços, o cliente não compra o serviço — compra a PESSOA. Selfie no espelho = amador. Retrato dirigido = 'esse é sério, esse eu confio'.",
+    resultado: "Banco de imagens profissionais dirigidas: perfil, capa, site, Google, apresentações. Material que transmite confiança antes do primeiro contato.",
+    como_funciona: "Direção de poses + iluminação profissional. Captação em ambiente que faz sentido pro seu posicionamento. Entrego 15-30 fotos tratadas + versões pra cada plataforma.",
+    beneficios: [
+      "Confiança instantânea — imagem profissional vende antes da conversa",
+      "Material multiuso: vale pra site, Google, LinkedIn, WhatsApp, tudo",
+      "Diferencia de concorrentes com foto de formatura de 2015",
+      "Dura 1-2 anos sem precisar refazer",
+    ],
+    ideal_para: ["Advogados", "Dentistas", "Fisioterapeutas", "Consultores", "Qualquer profissional liberal"],
+    cta: "Fazer meu retrato",
+  },
+];
